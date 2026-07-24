@@ -1,0 +1,19 @@
+Outils : 5 dés , une fiche pour noter les points
+
+Nombre de joueur :  2
+
+Déroulement du jeu : 
+
+- Tour à Tour
+- Chaque joueur, un joueur lance un 5 dès et essaye de faire un arrangement particulier de dés.
+- Le joueur a droit à trois lancés.
+- Après un max de trois lancés, soit il marque une figure -> inscrit un score dans la ligne et obtiens des points. Soit il barre la figure, inscrit 0 et remporte donc zéro point.
+- Il peut retirer des dés des prochains lancé pour optimiser le résultat.
+- En fait, il barre si et seulement si il n'a aucune combinaison de dès, ou s'il ne peut pas marquer la figure.
+- Une partie de Yahtzee se joue donc automatiquement en 13 tours avec 6 tours pour la partie mineur et 7 tours pour la partie majeure.
+
+Fin du jeu :
+
+- Une fois que tous les joueurs ont effectué ou barré les figures --> les point sont comptés
+
+Gagnant ? celui qui a le plus de point

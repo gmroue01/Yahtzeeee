@@ -1,0 +1,5 @@
+- identifier les règles
+- stack technique
+- implémenter le jeu : c'est quoi le gameplay
+- implémenter les règles : comment on respecte le jeu
+- implémenter le score : comment on compte les points ?

@@ -1,0 +1,1 @@
+- implémenter le choix des dés.
