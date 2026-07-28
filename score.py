@@ -67,10 +67,13 @@ def get_score(roll_dice: list[int], choice: str) -> int:
     if choice not in CHOICES:
         print("Error : the figure does not exist")
         return 0
-    if not is_valid_figure(roll_dice, value_occurrence, choice):
-        print("Error : the choice does not match the intended figure in your dice roll")
+    valid_figure_dict = get_valid_figures(roll_dice, value_occurrence)
+    print(valid_figure_dict)
+    if valid_figure_dict[choice] == False:
+        print("Error : your figure choice is not possible")
         return 0
-    return compute_score(roll_dice, value_occurrence, choice)
+    else:
+        return compute_score(roll_dice, value_occurrence, choice)
 
 
 if __name__ == "__main__":

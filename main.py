@@ -9,8 +9,9 @@ kept_dices = [0]*5
 # roll_dices : list with value of the dice roll.
 roll_dices = [0]*5
 
-
-user_grid = {"aces": None,"twoos": None ,"threes": None,"fours":None,"fives":None,"sixes": None,"3 of a kind": None,"4 of a kind": None , "full house": None, "small straight": None, "large straight": None,"yathzee": None, "chance": None}
+# True = used , False = not used
+user_grid = {"aces": False, "twoos": False, "threes": False, "fours": False, "fives": False, "sixes": False, "3 of a kind": False,
+             "4 of a kind": False, "full house": False, "small straight": False, "large straight": False, "yathzee": False, "chance": False}
 
 for round_num in range(1, max_round + 1):
     input(f"Touch any key to roll the dices (round {round_num})")
@@ -27,8 +28,12 @@ for round_num in range(1, max_round + 1):
 
     if CONTINUE == "Y":
         choices = input("Which figures do you choose ?")
-        print(get_score(roll_dices, choices))
-        break
+        if (user_grid[choices] is not True):
+            print(get_score(roll_dices, choices))
+            
+            break
+        else:
+            print("Figure already used")
     elif CONTINUE == "N":
         kept_dices = list(
             map(int, input("Which dice will you keep ? (one-hot, ex : 1 0 1 0 0)").split()))
