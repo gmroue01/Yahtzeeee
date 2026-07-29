@@ -105,3 +105,26 @@ def is_valid_figure(figure: str, roll_dice: list[int], value_occurence: list[int
             return is_yahtzee(value_occurence)
         case "chance":
             return is_chance()
+
+
+def get_valid_figures(roll_dice: list[int], value_occurrence: list[int]):
+    valid_figure_dict = {
+        "aces": False,
+        "twos": False,
+        "threes": False,
+        "fours": False,
+        "fives": False,
+        "sixes": False,
+        "3 of a kind": False,
+        "4 of a kind": False,
+        "full house": False,
+        "small straight": False,
+        "large straight": False,
+        "yahtzee": False,
+        "chance": False
+    }
+    for figure in list(valid_figure_dict.keys()):
+        valid_figure_dict[figure] = is_valid_figure(
+            figure, roll_dice, value_occurrence)
+
+    return valid_figure_dict
