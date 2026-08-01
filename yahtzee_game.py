@@ -1,6 +1,7 @@
 import pygame
 from game_logic import get_roll_dice
 from constants import *
+from constants import MAX_ROLLS
 
 
 def draw_dice(rolL_dice: list[int], font: pygame.font):
@@ -18,6 +19,13 @@ def draw_title(font: pygame.font):
     title = font.render(GAME_TITLE, True, (255, 255, 255))
     title_rect = title.get_rect(midtop=(X_TITLE, Y_TITLE))
     screen.blit(title, title_rect)
+
+
+def draw_rolls_left(rolls_left : int,font : pygame.font):
+    roll_left = font.render(f"{rolls_left}/{MAX_ROLLS} roll",True,(255,255,255))
+    roll_left_rect = roll_left.get_rect(topleft=(X_ROLLS_LEFT,Y_ROLLS_LEFT))
+    screen.blit(roll_left,roll_left_rect)
+
 
 
 def get_dice_rects():
@@ -47,7 +55,7 @@ screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 screen.fill(COLOR_BACKGROUND)
 font_title = pygame.font.Font(None, 60)
 font_dice = pygame.font.Font(None, 36)
-max_round = 3
+
 
 running = True
 
@@ -55,25 +63,29 @@ running = True
 # gameplay variables
 roll_dice = [0]*5
 kept_dice = [0]*5
+rolls_left = 3
 
-
-while running:
-    for round_num in range(1, max_round + 2):
+while running and rolls_left > 0:
+        
         screen.fill(COLOR_BACKGROUND)
-
         draw_title(font_title)
+        draw_rolls_left(rolls_left,font_title)
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
             elif event.type == pygame.KEYDOWN:
+
+
                 if event.key == pygame.K_SPACE:
                     roll_dice = get_roll_dice(roll_dice, kept_dice)
+                    rolls_left -= 1
             elif event.type == pygame.MOUSEBUTTONDOWN:
                 dice_rects = get_dice_rects()
                 for i, rect in enumerate(dice_rects):
                     if rect.collidepoint(event.pos):
                         kept_dice[i] = 1 - kept_dice[i]
 
+       
         draw_dice(roll_dice, font_dice)
         pygame.display.flip()
 

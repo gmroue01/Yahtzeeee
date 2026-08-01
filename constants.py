@@ -1,36 +1,52 @@
-
-""""
-This script contains all the UI constant.
-
 """
+UI and layout constants for the Yahtzee game.
+
+Values here are either fixed (chosen freely) or derived (calculated
+from other constants, e.g. to center an element). Derived values are
+commented as such.
+"""
+
+# --- Screen ---
 
 SCREEN_WIDTH = 1280
 SCREEN_HEIGHT = 720
 
-# Game
+
+# --- Game ---
 
 GAME_TITLE = "YAHTZEE (made by L1Sa)"
 
 
-# Color
+# --- Colors ---
 
-COLOR_BACKGROUND = (135, 206, 235)  # bleu azur / ciel
+COLOR_BACKGROUND = (135, 206, 235)  # sky blue
 
 
-# DICE
+# --- Dice ---
 
 NUM_DICE = 5
 DICE_SIZE = 50
 DICE_SPACING = 20
 
-
-TOTAL_WIDTH_DICE = NUM_DICE*DICE_SIZE + (NUM_DICE - 1)*DICE_SPACING
-X_START_DICE = (SCREEN_WIDTH-TOTAL_WIDTH_DICE)/2
+# Derived: total width of the 5-dice row, used to center it horizontally.
+TOTAL_WIDTH_DICE = NUM_DICE * DICE_SIZE + (NUM_DICE - 1) * DICE_SPACING
+X_START_DICE = (SCREEN_WIDTH - TOTAL_WIDTH_DICE) / 2
 Y_START_DICE = 300
 
 
-# Title
+# --- Title ---
 
+# TITLE_WIDTH is a rough estimate for layout purposes only — the real
+# width depends on the rendered text and is recomputed at runtime.
 TITLE_WIDTH = 100
-X_TITLE = (SCREEN_WIDTH-TITLE_WIDTH)/2
+X_TITLE = (SCREEN_WIDTH - TITLE_WIDTH) / 2
 Y_TITLE = 5
+
+
+# --- Remaining rolls ---
+MAX_ROLLS = 3
+
+X_ROLLS_LEFT = 50
+Y_ROLLS_LEFT = 50
+
+
