@@ -1,0 +1,36 @@
+
+""""
+This script contains all the UI constant.
+
+"""
+
+SCREEN_WIDTH = 1280
+SCREEN_HEIGHT = 720
+
+# Game
+
+GAME_TITLE = "YAHTZEE (made by L1Sa)"
+
+
+# Color
+
+COLOR_BACKGROUND = (135, 206, 235)  # bleu azur / ciel
+
+
+# DICE
+
+NUM_DICE = 5
+DICE_SIZE = 50
+DICE_SPACING = 20
+
+
+TOTAL_WIDTH_DICE = NUM_DICE*DICE_SIZE + (NUM_DICE - 1)*DICE_SPACING
+X_START_DICE = (SCREEN_WIDTH-TOTAL_WIDTH_DICE)/2
+Y_START_DICE = 300
+
+
+# Title
+
+TITLE_WIDTH = 100
+X_TITLE = (SCREEN_WIDTH-TITLE_WIDTH)/2
+Y_TITLE = 5
