@@ -130,18 +130,19 @@ running = True
 roll_dice = [0]*5
 kept_dice = [0]*5
 rolls_left = 4
-
+current_turn= 0
 user_grid = {"aces": False, "twos": False, "threes": False, "fours": False, "fives": False, "sixes": False, "3 of a kind": False,
              "4 of a kind": False, "full house": False, "small straight": False, "large straight": False, "yathzee": False, "chance": False}
 
 user_score = 0
-while running and rolls_left > 0:
+while running and current_turn < 13:
         
         screen.fill(COLOR_BACKGROUND)
         draw_title(font_title)
         draw_rolls_left(rolls_left,font_title)
         draw_submit_figure_btn(font_submit_figure)
         draw_figure(user_grid,font_figure)
+
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
@@ -152,9 +153,6 @@ while running and rolls_left > 0:
 
                     value_occurrence = get_value_occurence(roll_dice)
                     valid_figure_dict = get_valid_figures(roll_dice,value_occurrence)
-
-
-
 
                     rolls_left -= 1
 
@@ -171,10 +169,11 @@ while running and rolls_left > 0:
                         figure_chosen = FIGURES[i]
                 submit_figure_rect = get_submit_figure_btn()
                 if submit_figure_rect.collidepoint(event.pos):
-                    if(valid_figure_dict[figure_chosen] == False):
+                    if(valid_figure_dict[figure_chosen] == False and MAX_ROLLS != rolls_left):
                         print("error")
                     else:
                         user_score,user_grid = update_score(figure_chosen,user_score,roll_dice,user_grid)
+                        rolls_left = 3
                         print(user_score)
 
 
