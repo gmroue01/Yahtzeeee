@@ -1,9 +1,8 @@
 import pygame
 from game_logic import get_roll_dice
 from constants import *
-from constants import MAX_ROLLS
 from figure import get_valid_figures
-from score import get_value_occurence
+from score import get_value_occurence,update_score
 
 def draw_dice(rolL_dice: list[int], font: pygame.font):
     # Single source of truth for the position/size of the 5 dice:
@@ -54,6 +53,47 @@ def draw_submit_figure_btn(font: pygame.font):
     text_rect = text.get_rect(center=btn_rect.center)
     screen.blit(text, text_rect)
 
+
+def get_figure_rects():
+    """
+        This function creates the rectangle where each figure name will be display.
+
+    Args : None
+
+    Returns :
+        figures (list[pygame.Rect]) : list of the pygame.Rect object that are rectangle.
+
+    """
+
+
+    figures = []
+
+    for i in range(NUM_FIGURES):
+        row  = i // NUM_COLS
+        col = i % NUM_COLS
+
+        x_figure = X_START_FIGURE + col*(FIGURE_SIZE_WIDTH + FIGURE_COL_SPACING)
+        y_figure = Y_START_FIGURE + row*(FIGURE_SIZE_HEIGHT + FIGURE_ROW_SPACING)
+        fig = pygame.Rect(x_figure,y_figure,FIGURE_SIZE_WIDTH,FIGURE_SIZE_HEIGHT)
+        figures.append(fig)
+    return figures
+
+
+def draw_figure(user_grid : dict, font : pygame.font):
+    fig = get_figure_rects()
+    for i,rect in enumerate(fig):
+
+        # colored in red if the figure has already been used.
+        color = (255,255,255) if user_grid[str(FIGURES[i])] == False else (255,0,0)
+
+        pygame.draw.rect(screen,color,rect,5)
+
+        f = font.render(str(FIGURES[i]),True,(255,255,255))
+        f_rect = f.get_rect(center=rect.center)
+
+        screen.blit(f,f_rect)
+
+
 def get_dice_rects():
     """
     Return all the dice rectangle position.
@@ -82,7 +122,7 @@ screen.fill(COLOR_BACKGROUND)
 font_title = pygame.font.Font(None, 60)
 font_dice = pygame.font.Font(None, 36)
 font_submit_figure = pygame.font.Font(None,25)
-
+font_figure = pygame.font.Font(None,20)
 running = True
 
 
@@ -91,12 +131,17 @@ roll_dice = [0]*5
 kept_dice = [0]*5
 rolls_left = 4
 
+user_grid = {"aces": False, "twos": False, "threes": False, "fours": False, "fives": False, "sixes": False, "3 of a kind": False,
+             "4 of a kind": False, "full house": False, "small straight": False, "large straight": False, "yathzee": False, "chance": False}
+
+user_score = 0
 while running and rolls_left > 0:
         
         screen.fill(COLOR_BACKGROUND)
         draw_title(font_title)
         draw_rolls_left(rolls_left,font_title)
         draw_submit_figure_btn(font_submit_figure)
+        draw_figure(user_grid,font_figure)
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
@@ -108,7 +153,7 @@ while running and rolls_left > 0:
                     value_occurrence = get_value_occurence(roll_dice)
                     valid_figure_dict = get_valid_figures(roll_dice,value_occurrence)
 
-            
+
 
 
                     rolls_left -= 1
@@ -119,9 +164,18 @@ while running and rolls_left > 0:
                     if rect.collidepoint(event.pos):
                         kept_dice[i] = 1 - kept_dice[i]
 
+
+                figures_rect = get_figure_rects()
+                for i, fig in enumerate(figures_rect):
+                    if fig.collidepoint(event.pos):
+                        figure_chosen = FIGURES[i]
                 submit_figure_rect = get_submit_figure_btn()
                 if submit_figure_rect.collidepoint(event.pos):
-                        print(valid_figure_dict)
+                    if(valid_figure_dict[figure_chosen] == False):
+                        print("error")
+                    else:
+                        user_score,user_grid = update_score(figure_chosen,user_score,roll_dice,user_grid)
+                        print(user_score)
 
 
        

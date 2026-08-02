@@ -9,12 +9,13 @@ commented as such.
 # --- Figure ---
 
 FIGURES = ["aces", "twos", "threes", "fours", "fives", "sixes", "3 of a kind",
-           "4 of a kind", "full house", "small straight", "large straight", "yahtzee", "chance"]
+           "4 of a kind", "full house", "small straight", "large straight", "yathzee", "chance"]
 
 NUM_FIGURES = len(FIGURES)
 X_START_FIGURE = 1000
 Y_START_FIGURE = 50
-FIGURE_SIZE = 25
+FIGURE_SIZE_WIDTH = 100
+FIGURE_SIZE_HEIGHT = 80
 FIGURE_SPACING = 50
 
 

@@ -52,15 +52,15 @@ def get_value_occurence(roll_dice: list[str]):
     return [roll_dice.count(v) for v in range(1, 7)]
 
 
-def update_score(user_score: int, roll_dice: list[int], user_grid: dict):
-    choices = input("Which figures do you choose ?")
-    if (choices not in CHOICES):
+def update_score(choice: str,user_score: int, roll_dice: list[int], user_grid: dict):
+    
+    if (choice not in CHOICES):
         input("The figure does not exist. Rewrite again")
         
     # check if the user can mark this figure
-    elif (user_grid[choices] is not True):
-        user_score += get_score(roll_dice, choices)
-        user_grid[choices] = True
+    elif (user_grid[choice] is not True):
+        user_score += get_score(roll_dice, choice)
+        user_grid[choice] = True
     else:
         # the figure is already used
         print("Figure already used")
