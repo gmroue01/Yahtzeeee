@@ -6,6 +6,24 @@ from other constants, e.g. to center an element). Derived values are
 commented as such.
 """
 
+# --- Figure ---
+
+FIGURES = ["aces", "twos", "threes", "fours", "fives", "sixes", "3 of a kind",
+           "4 of a kind", "full house", "small straight", "large straight", "yahtzee", "chance"]
+
+NUM_FIGURES = len(FIGURES)
+X_START_FIGURE = 1000
+Y_START_FIGURE = 50
+FIGURE_SIZE = 25
+FIGURE_SPACING = 50
+
+
+FIGURE_COL_SPACING = 20
+FIGURE_ROW_SPACING = 15
+
+NUM_COLS = 2
+NUM_ROW = 7
+
 # --- Screen ---
 
 SCREEN_WIDTH = 1280
