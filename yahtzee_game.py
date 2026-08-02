@@ -2,15 +2,30 @@ import pygame
 from game_logic import get_roll_dice
 from constants import *
 from constants import MAX_ROLLS
-
+from figure import get_valid_figures
+from score import get_value_occurence
 
 def draw_dice(rolL_dice: list[int], font: pygame.font):
+    # Single source of truth for the position/size of the 5 dice:
+    # each `rect` is used both to draw the square AND to center the text inside it.
     dice_rects = get_dice_rects()
+
     for i, rect in enumerate(dice_rects):
+        # Outline color based on the die's "kept" state (visual feedback)
         color = (255, 215, 0) if kept_dice[i] == 1 else (255, 255, 255)
+
+        # 1. Draw the square itself, using `rect` directly
+        #    (position AND size are already in this object)
         pygame.draw.rect(screen, color, rect, 2)
+
+        # 2. Create the text (just the digit's image, not positioned yet)
         die = font.render(str(roll_dice[i]), True, (255, 255, 255))
+
+        # 3. Position that text to be centered INSIDE this same `rect`
+        #    -> `rect.center` guarantees the text and square stay aligned
         die_rect = die.get_rect(center=rect.center)
+
+        # 4. Blit the positioned text onto the screen
         screen.blit(die, die_rect)
 
 
@@ -26,7 +41,18 @@ def draw_rolls_left(rolls_left : int,font : pygame.font):
     roll_left_rect = roll_left.get_rect(topleft=(X_ROLLS_LEFT,Y_ROLLS_LEFT))
     screen.blit(roll_left,roll_left_rect)
 
+def get_submit_figure_btn():
+    return pygame.Rect(X_SUBMIT_FIGURE, Y_SUBMIT_FIGURE, SUBMIT_FIGURE_WIDTH, SUBMIT_FIGURE_HEIGHT)
 
+
+def draw_submit_figure_btn(font: pygame.font):
+    btn_rect = get_submit_figure_btn()
+
+    pygame.draw.rect(screen, (70, 70, 70), btn_rect)
+
+    text = font.render("Submit the figure", True, (255, 255, 255))
+    text_rect = text.get_rect(center=btn_rect.center)
+    screen.blit(text, text_rect)
 
 def get_dice_rects():
     """
@@ -55,7 +81,7 @@ screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 screen.fill(COLOR_BACKGROUND)
 font_title = pygame.font.Font(None, 60)
 font_dice = pygame.font.Font(None, 36)
-
+font_submit_figure = pygame.font.Font(None,25)
 
 running = True
 
@@ -63,27 +89,40 @@ running = True
 # gameplay variables
 roll_dice = [0]*5
 kept_dice = [0]*5
-rolls_left = 3
+rolls_left = 4
 
 while running and rolls_left > 0:
         
         screen.fill(COLOR_BACKGROUND)
         draw_title(font_title)
         draw_rolls_left(rolls_left,font_title)
+        draw_submit_figure_btn(font_submit_figure)
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
             elif event.type == pygame.KEYDOWN:
-
-
                 if event.key == pygame.K_SPACE:
                     roll_dice = get_roll_dice(roll_dice, kept_dice)
+
+
+                    value_occurrence = get_value_occurence(roll_dice)
+                    valid_figure_dict = get_valid_figures(roll_dice,value_occurrence)
+
+            
+
+
                     rolls_left -= 1
+
             elif event.type == pygame.MOUSEBUTTONDOWN:
                 dice_rects = get_dice_rects()
                 for i, rect in enumerate(dice_rects):
                     if rect.collidepoint(event.pos):
                         kept_dice[i] = 1 - kept_dice[i]
+
+                submit_figure_rect = get_submit_figure_btn()
+                if submit_figure_rect.collidepoint(event.pos):
+                        print(valid_figure_dict)
+
 
        
         draw_dice(roll_dice, font_dice)
