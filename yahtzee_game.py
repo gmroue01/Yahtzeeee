@@ -127,6 +127,75 @@ def get_dice_rects():
     return rects
 
 
+def get_show_grid_btn():
+    return pygame.Rect(X_SHOW_GRID_BTN, Y_SHOW_GRID_BTN, SHOW_GRID_BTN_SIZE, SHOW_GRID_BTN_SIZE)
+
+
+def draw_show_grid_btn(font: pygame.font):
+    show_grid_btn = get_show_grid_btn()
+    pygame.draw.rect(screen, (0, 255, 0), show_grid_btn, 3)
+    grid = font.render("Show the grid", True, (255, 255, 255))
+    grid_rect = grid.get_rect(center=show_grid_btn.center)
+    screen.blit(grid, grid_rect)
+
+
+def get_figure_cols():
+
+    rects = []
+    for i in range(NUM_FIGURES):
+        rect = pygame.Rect(
+            X_START_GRID,
+            Y_START_GRID + i * (GRID_SPACING + GRID_LINE_HEIGHT),
+            GRID_LINE_WIDTH,
+            GRID_LINE_HEIGHT,
+        )
+        rects.append(rect)
+    return rects
+
+
+def get_player_cols(player_index: int):
+
+    x = X_START_GRID + GRID_LINE_WIDTH * (player_index + 1)
+    rects = []
+    for i in range(NUM_FIGURES):
+        rect = pygame.Rect(
+            x,
+            Y_START_GRID + i * (GRID_SPACING + GRID_LINE_HEIGHT),
+            GRID_LINE_WIDTH,
+            GRID_LINE_HEIGHT,
+        )
+        rects.append(rect)
+    return rects
+
+
+def draw_yahtzee_grid(user_grid: dict, font: pygame.font.Font):
+    """Grille a 2 colonnes : nom de la figure + son etat (deja jouee ou non)."""
+    figure_cols = get_figure_cols()
+    # une seule colonne : pas de multi-joueur ici
+    score_col = get_player_cols(0)
+
+    # --- Colonne des figures ---
+    for i, cell in enumerate(figure_cols):
+        pygame.draw.rect(screen, (255, 255, 255), cell, 1)
+        label = font.render(
+            f"{FIGURES[i]}({FIGURES_SCORE[i]})", True, (255, 255, 255))
+        label_score = font.render(
+            f"({FIGURES_SCORE[i]})", True, (255, 255, 255))
+
+        screen.blit(label, label.get_rect(
+            center=(cell.centerx, cell.centery - 10)))
+        screen.blit(label_score, label_score.get_rect(
+            center=(cell.centerx, cell.centery + 10)))
+
+    # --- Colonne unique : etat de la figure ---
+    for i, cell in enumerate(score_col):
+        pygame.draw.rect(screen, (255, 255, 255), cell, 1)
+        used = user_grid[FIGURES[i]]
+        text = "X" if used else "-"
+        r = font.render(text, True, (255, 255, 255))
+        screen.blit(r, r.get_rect(center=cell.center))
+
+
 pygame.init()
 screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 screen.fill(COLOR_BACKGROUND)
@@ -134,7 +203,10 @@ font_title = pygame.font.Font(None, 60)
 font_dice = pygame.font.Font(None, 36)
 font_submit_figure = pygame.font.Font(None, 25)
 font_figure = pygame.font.Font(None, 20)
+font_grid = pygame.font.Font(None, 15)
+font_show_grid_btn = pygame.font.Font(None, 25)
 running = True
+show_grid = False
 
 
 # gameplay variables
@@ -148,6 +220,7 @@ user_grid = {"aces": False, "twos": False, "threes": False, "fours": False, "fiv
 
 user_score = 0
 selected_figure = None
+figure_chosen = None
 while running and current_turn < 13:
 
     screen.fill(COLOR_BACKGROUND)
@@ -155,6 +228,14 @@ while running and current_turn < 13:
     draw_rolls_left(rolls_left, font_title)
     draw_submit_figure_btn(font_submit_figure)
     draw_figure(user_grid, font_figure, selected_figure)
+    draw_show_grid_btn(font_show_grid_btn)
+    draw_dice(roll_dice, font_dice)
+
+    if show_grid:
+        overlay = pygame.Surface((SCREEN_WIDTH, SCREEN_HEIGHT))
+        overlay.fill(COLOR_BACKGROUND)
+        screen.blit(overlay, (0, 0))
+        draw_yahtzee_grid(user_grid, font_grid)
 
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
@@ -170,6 +251,10 @@ while running and current_turn < 13:
                 rolls_left -= 1
 
         elif event.type == pygame.MOUSEBUTTONDOWN:
+
+            if get_show_grid_btn().collidepoint(event.pos):
+                show_grid = True
+
             dice_rects = get_dice_rects()
             for i, rect in enumerate(dice_rects):
                 if rect.collidepoint(event.pos):
@@ -196,8 +281,9 @@ while running and current_turn < 13:
                         figure_chosen, user_score, roll_dice, user_grid)
                     rolls_left = 3
                     print(user_score)
+        elif event.type == pygame.MOUSEBUTTONUP:
+            show_grid = False
 
-    draw_dice(roll_dice, font_dice)
     pygame.display.flip()
 
 

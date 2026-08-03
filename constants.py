@@ -11,6 +11,21 @@ commented as such.
 FIGURES = ["aces", "twos", "threes", "fours", "fives", "sixes", "3 of a kind",
            "4 of a kind", "full house", "small straight", "large straight", "yathzee", "chance"]
 
+FIGURES_SCORE = ["sum of the dice",
+                 "sum ot the dice",
+                 "sum ot the dice",
+                 "sum ot the dice",
+                 "sum ot the dice",
+                 "sum ot the dice",
+                 "sum ot the dice",
+                 "sum ot the dice",
+                 "25 points",
+                 "30 points",
+                 "40 points",
+                 "50 points",
+                 "sum ot the dice"
+                 ]
+
 NUM_FIGURES = len(FIGURES)
 X_START_FIGURE = 1000
 Y_START_FIGURE = 50
@@ -65,8 +80,8 @@ Y_TITLE = 5
 # --- Remaining rolls ---
 MAX_ROLLS = 3
 
-X_ROLLS_LEFT = 50
-Y_ROLLS_LEFT = 50
+X_ROLLS_LEFT = 600
+Y_ROLLS_LEFT = 100
 
 
 # --- Submit button ---
@@ -74,3 +89,19 @@ SUBMIT_FIGURE_HEIGHT = 80
 SUBMIT_FIGURE_WIDTH = 100
 X_SUBMIT_FIGURE = (SCREEN_WIDTH - SUBMIT_FIGURE_WIDTH)/2
 Y_SUBMIT_FIGURE = 650
+
+# --- Grid ---
+
+
+Y_START_GRID = 50
+X_START_GRID = 50
+GRID_SPACING = 20
+GRID_LINE_WIDTH = 100
+GRID_LINE_HEIGHT = 50
+
+# --- show grid btn ---
+
+X_SHOW_GRID_BTN = 50
+Y_SHOW_GRID_BTN = 500
+
+SHOW_GRID_BTN_SIZE = 100
