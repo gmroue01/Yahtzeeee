@@ -1,0 +1,70 @@
+:root {
+  --felt: #0b6e4f;
+  --felt-dark: #063d2c;
+  --gold: #f2b632;
+  --gold-dark: #c98f12;
+  --gold-light: #ffd873;
+  --wood: #6b4226;
+  --wood-dark: #46270f;
+  --wood-light: #8a5a35;
+  --cream: #fbf3e3;
+  --cream-dark: #efe2c6;
+  --ink: #2b2420;
+  --ink-soft: #6b6154;
+  --white: #fdfaf5;
+  --pip: #23201d;
+  --danger: #d1495b;
+  --danger-dark: #a52f40;
+  --success: #2e9e6b;
+
+  --shadow-soft: 0 4px 14px rgba(0, 0, 0, 0.25);
+  --shadow-strong: 0 10px 30px rgba(0, 0, 0, 0.4);
+  --shadow-inset: inset 0 2px 6px rgba(0, 0, 0, 0.35);
+
+  --font-display: "Baloo 2", system-ui, sans-serif;
+  --font-body: "Nunito", system-ui, sans-serif;
+
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--felt);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  margin: 0;
+}
+
+::selection {
+  background: var(--gold-light);
+  color: var(--wood-dark);
+}

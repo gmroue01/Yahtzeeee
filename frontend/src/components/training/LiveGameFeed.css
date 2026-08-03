@@ -1,0 +1,40 @@
+.live-feed {
+  background: var(--cream);
+  border-radius: var(--radius-md);
+  border: 3px solid var(--wood);
+  box-shadow: var(--shadow-soft);
+  padding: 14px 16px;
+  width: 100%;
+  max-width: 380px;
+}
+
+.live-feed__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--wood-dark);
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+}
+
+.live-feed__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 260px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.82rem;
+  color: var(--ink);
+}
+
+.live-feed__list li {
+  padding: 4px 0;
+  border-bottom: 1px solid var(--cream-dark);
+}
+
+.live-feed__empty {
+  color: var(--ink-soft);
+  font-style: italic;
+}

@@ -1,0 +1,52 @@
+.btn {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+  padding: 0.7em 1.6em;
+  border-radius: 999px;
+  border: none;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease;
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px) scale(0.98);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn--primary {
+  color: var(--wood-dark);
+  background: linear-gradient(160deg, var(--gold-light), var(--gold) 70%, var(--gold-dark));
+  box-shadow: 0 4px 0 var(--gold-dark), var(--shadow-soft);
+}
+
+.btn--primary:hover:not(:disabled) {
+  box-shadow: 0 5px 0 var(--gold-dark), var(--shadow-strong);
+  transform: translateY(-1px);
+}
+
+.btn--primary:active:not(:disabled) {
+  box-shadow: 0 2px 0 var(--gold-dark);
+}
+
+.btn--secondary {
+  color: var(--cream);
+  background: transparent;
+  border: 2px solid rgba(251, 243, 227, 0.5);
+}
+
+.btn--secondary:hover:not(:disabled) {
+  border-color: var(--cream);
+  background: rgba(251, 243, 227, 0.08);
+}
+
+.btn--danger {
+  color: var(--cream);
+  background: linear-gradient(160deg, var(--danger), var(--danger-dark));
+  box-shadow: 0 4px 0 #7c1f2b, var(--shadow-soft);
+}

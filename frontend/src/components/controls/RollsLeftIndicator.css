@@ -1,0 +1,28 @@
+.rolls-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-weight: 700;
+}
+
+.rolls-left__pip {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: rgba(251, 243, 227, 0.18);
+  border: 2px solid rgba(251, 243, 227, 0.35);
+}
+
+.rolls-left__pip.is-filled {
+  background: var(--gold);
+  border-color: var(--gold-dark);
+  box-shadow: 0 0 8px rgba(242, 182, 50, 0.7);
+}
+
+.rolls-left__label {
+  margin-left: 4px;
+  font-size: 0.9rem;
+  opacity: 0.85;
+}

@@ -1,0 +1,18 @@
+.dice-board {
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+  align-items: center;
+  padding: 28px 20px;
+  background: linear-gradient(160deg, var(--wood-light), var(--wood-dark));
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-inset), var(--shadow-strong);
+  flex-wrap: wrap;
+}
+
+@media (max-width: 480px) {
+  .dice-board {
+    gap: 12px;
+    padding: 18px 12px;
+  }
+}

@@ -1,0 +1,114 @@
+.score-sheet {
+  background: var(--cream);
+  color: var(--ink);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-strong);
+  border: 6px solid var(--wood);
+  overflow: hidden;
+  width: 100%;
+  max-width: 380px;
+  font-family: var(--font-body);
+}
+
+.score-sheet__header {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  text-align: center;
+  padding: 12px;
+  background: linear-gradient(160deg, var(--wood-light), var(--wood));
+  color: var(--cream);
+  letter-spacing: 0.03em;
+}
+
+.score-sheet__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.score-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: baseline;
+  gap: 10px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--cream-dark);
+}
+
+.score-row:nth-child(even) {
+  background: rgba(0, 0, 0, 0.02);
+}
+
+.score-row__label {
+  font-weight: 700;
+}
+
+.score-row__hint {
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.score-row__score {
+  font-family: var(--font-display);
+  font-weight: 700;
+  min-width: 2ch;
+  text-align: right;
+}
+
+.score-row--used {
+  color: var(--ink-soft);
+}
+
+.score-row--used .score-row__label {
+  text-decoration: line-through;
+  text-decoration-color: var(--ink-soft);
+}
+
+.score-row--clickable {
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+
+.score-row--clickable:hover {
+  background: rgba(46, 158, 107, 0.1);
+}
+
+.score-row--valid:not(.score-row--used) .score-row__score {
+  color: var(--success);
+}
+
+.score-row--selected {
+  background: var(--gold-light) !important;
+  box-shadow: inset 3px 0 0 var(--gold-dark);
+}
+
+.score-sheet__subtotal {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 14px;
+  font-weight: 700;
+  background: var(--cream-dark);
+  font-size: 0.9rem;
+}
+
+.score-sheet__subtotal--bonus {
+  font-weight: 600;
+  font-size: 0.78rem;
+  background: transparent;
+  color: var(--ink-soft);
+  padding-top: 0;
+}
+
+.score-sheet__total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.3rem;
+  background: linear-gradient(160deg, var(--gold-light), var(--gold));
+  color: var(--wood-dark);
+}
