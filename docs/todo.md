@@ -19,4 +19,7 @@
 
 PARTIE 2 :
 
-[] Générer des dés
+[Done] Générer des dés
+[] Implémenter l'incrémentation du score.
+[] Montre la grid de yahtzee.   
+[] gérer le cas où il submit une figure non-valide.
